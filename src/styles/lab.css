@@ -19,7 +19,7 @@
   gap: var(--space-2);
 }
 .app__head h2 {
-  font-size: var(--text-xl);
+  font-size: var(--text-l);
 }
 .app__desc {
   color: var(--ink-muted);
@@ -163,7 +163,7 @@
   height: 1.7rem;
   border-radius: 4px;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   background: var(--bg-soft);
   color: var(--ink-muted);
@@ -248,7 +248,7 @@
     background var(--dur-fast) var(--ease-out);
 }
 .bitbtn small {
-  font-size: 0.6rem;
+  font-size: var(--text-xs);
   font-weight: 400;
   opacity: 0.7;
 }

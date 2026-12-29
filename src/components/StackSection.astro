@@ -12,12 +12,12 @@ const s = useT(locale).story.stack;
 <section class="stack container" id="stack" aria-labelledby="stack-title">
   <header class="stack__head">
     <p class="tag">{s.eyebrow}</p>
-    <h2 id="stack-title" class="stack__title">
+    <h2 id="stack-title" class="stack__title" data-reveal-words>
       {s.title}
     </h2>
     <p class="stack__intro">{s.intro}</p>
   </header>
-  <div class="stack__groups">
+  <div class="stack__groups" data-reveal-items>
     {s.groups.map((g) => (
       <section class="card stack__group">
         <h3>{g.k}</h3>
@@ -41,10 +41,10 @@ const s = useT(locale).story.stack;
   .stack__head {
     display: grid;
     gap: var(--space-3);
-    max-width: 44rem;
+    max-width: var(--span-7);
   }
   .stack__title {
-    font-size: var(--text-2xl);
+    font-size: var(--text-xl);
     line-height: 0.98;
   }
   .stack__intro {
@@ -52,8 +52,8 @@ const s = useT(locale).story.stack;
   }
   .stack__groups {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-5);
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* 6 + 6 columnas */
+    gap: var(--col-gap);
   }
   .stack__group {
     display: grid;

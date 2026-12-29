@@ -64,12 +64,13 @@
   --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
+  /* Escala tipográfica CORTA (6 tamaños, ratio ~1,5 entre peldaños grandes): etiqueta · pequeño · texto · entradilla/título
+     de tarjeta · título de sección · hero. Nada de tamaños sueltos fuera de aquí (salvo los «em» relativos). */
   --text-xs: clamp(0.75rem, 0.73rem + 0.1vw, 0.8125rem);
   --text-s: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
   --text-m: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-  --text-l: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
-  --text-xl: clamp(1.6rem, 1.3rem + 1.4vw, 2.5rem);
-  --text-2xl: clamp(2.2rem, 1.6rem + 2.8vw, 4rem);
+  --text-l: clamp(1.3rem, 1.1rem + 0.9vw, 1.875rem);
+  --text-xl: clamp(2.2rem, 1.6rem + 2.8vw, 4rem);
   --text-hero: clamp(3rem, 1.6rem + 7vw, 8.5rem);
   --leading-tight: 0.95;
   --leading-snug: 1.2;
@@ -87,6 +88,12 @@
   --space-9: 7rem;
   --container: 74rem;
   --gutter: clamp(1rem, 4vw, 2.5rem);
+  /* Rejilla de 12 columnas (4 en móvil): todo se alinea a ella. Tecla «G» = la muestra (scripts/grid.ts) */
+  --cols: 12;
+  --col-gap: var(--space-5);
+  /* Ancho de N columnas (se resuelve donde se usa, sobre el ancho del contenedor) */
+  --col: calc((100% - (var(--cols) - 1) * var(--col-gap)) / var(--cols));
+  --span-7: calc(var(--col) * 7 + 6 * var(--col-gap));
   --header-h: 4.25rem;
 
   /* ── Movimiento ─────────────────────────────────────────────────── */
@@ -108,6 +115,13 @@
   --z-hud: 40;
   --z-preloader: 200;
   --z-cursor: 300;
+}
+
+/* En móvil los bloques se apilan: el «ancho de 7 columnas» pasa a ser todo el ancho */
+@media (max-width: 52rem) {
+  :root {
+    --span-7: 100%;
+  }
 }
 
 :root[data-mode='light'] {

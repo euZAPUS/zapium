@@ -287,7 +287,7 @@ const nn = (n: number) => String(n).padStart(2, '0');
   <h3 id="cases-title" class="more__title">
     {s.casesTitle}
   </h3>
-  <ul class="cases__grid">
+  <ul class="cases__grid" data-reveal-items>
     {works
       .filter((w) => w.facts)
       .map((w, i) => (
@@ -423,7 +423,7 @@ const nn = (n: number) => String(n).padStart(2, '0');
     font-weight: 500;
   }
   .work__title {
-    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.6rem);
+    font-size: var(--text-xl);
     font-weight: 300;
     letter-spacing: -0.025em;
     line-height: 1;
@@ -445,7 +445,7 @@ const nn = (n: number) => String(n).padStart(2, '0');
   }
   .facts dt {
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: var(--text-xs);
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--ink-muted);
@@ -467,8 +467,11 @@ const nn = (n: number) => String(n).padStart(2, '0');
   }
   .cases__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-    gap: var(--space-5);
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(18rem, 1fr)
+    ); /* en escritorio: 4 + 4 + 4 columnas */
+    gap: var(--col-gap);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -482,7 +485,7 @@ const nn = (n: number) => String(n).padStart(2, '0');
   .cases__title {
     margin: 0;
     font-family: var(--font-display);
-    font-size: var(--text-xl);
+    font-size: var(--text-l);
     font-weight: 400;
     letter-spacing: -0.03em;
   }
@@ -515,9 +518,12 @@ const nn = (n: number) => String(n).padStart(2, '0');
   .more__row {
     position: relative;
     display: grid;
-    grid-template-columns: 3rem minmax(0, 1.1fr) minmax(0, 0.8fr) minmax(0, 2fr) 1.5rem;
+    /* En la rejilla de 12: nº 1 · nombre 3 · etiqueta 2 · descripción 5 · flecha 1 */
+    grid-template-columns:
+      var(--col) calc(var(--col) * 3 + 2 * var(--col-gap)) calc(var(--col) * 2 + var(--col-gap))
+      calc(var(--col) * 5 + 4 * var(--col-gap)) var(--col);
     align-items: baseline;
-    gap: var(--space-4);
+    gap: var(--col-gap);
     padding: var(--space-4) 0;
     border-bottom: 1px solid var(--line-soft);
     color: var(--ink);
@@ -666,7 +672,7 @@ const nn = (n: number) => String(n).padStart(2, '0');
       visibility 0s;
   }
   .works[data-gl] .work__title {
-    font-size: clamp(2rem, 1rem + 2.3vw, 3.5rem);
+    font-size: var(--text-xl);
   }
   .works[data-gl] .work__num,
   .works[data-gl] .facts {
@@ -787,7 +793,7 @@ const nn = (n: number) => String(n).padStart(2, '0');
       translate: 0 0;
     }
     .works[data-gl] .work__title {
-      font-size: clamp(1.7rem, 7.5vw, 2.4rem);
+      font-size: var(--text-xl);
     }
     .works[data-gl] .work__body {
       font-size: var(--text-s);

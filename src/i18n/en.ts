@@ -32,8 +32,7 @@ export const en: Dict = {
   },
   hero: {
     eyebrow: "Hi, I'm",
-    tagline:
-      'ASIR and 42 student in Málaga, aiming for cybersecurity. I design and ship apps with AI while I learn systems and networking.',
+    tagline: 'ASIR and 42 student in Málaga, heading for {cybersecurity}.',
     ctaProjects: 'See projects',
     ctaCv: 'Download CV',
     ctaContact: 'Contact',

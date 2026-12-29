@@ -30,8 +30,8 @@ export const es = {
   },
   hero: {
     eyebrow: 'Hola, soy',
-    tagline:
-      'Estudiante de ASIR y de 42 en Málaga, con la ciberseguridad como objetivo. Diseño y publico apps con IA mientras aprendo sistemas y redes.',
+    // Una sola línea (jerarquía: «una frase grande, un botón»); lo que va entre {} sale en mono y naranja
+    tagline: 'Estudiante de ASIR y de 42 en Málaga, rumbo a la {ciberseguridad}.',
     ctaProjects: 'Ver proyectos',
     ctaCv: 'Descargar CV',
     ctaContact: 'Contacto',

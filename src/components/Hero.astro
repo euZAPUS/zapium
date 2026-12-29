@@ -13,6 +13,8 @@ const t = useT(locale);
 // «Álvaro» / «Sánchez»: cada letra entra rebotando y salta al pasar el ratón
 const words = PERSON.name.split(' ').map((w) => [...w]);
 let n = 0;
+// «… rumbo a la {ciberseguridad}.» → [antes, palabra destacada, después]
+const [tagBefore, tagAccent = '', tagAfter = ''] = t.hero.tagline.split(/[{}]/);
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-title" data-hero>
@@ -42,9 +44,8 @@ let n = 0;
             </span>
           ))}
         </h1>
-        <p class="hero__tagline reveal" style="--delay:1250ms">
-          {t.hero.tagline}
-        </p>
+        <!-- prettier-ignore -->
+        <p class="hero__tagline reveal" style="--delay:1250ms">{tagBefore}<em class="hero__accent">{tagAccent}</em>{tagAfter}</p>
         <div class="hero__cta">
           <a
             class="btn btn--primary reveal"
@@ -67,10 +68,6 @@ let n = 0;
               {t.hero.ctaCv}
             </a>
           )}
-          <a class="btn reveal" style="--delay:1600ms" href="#contact" data-cursor="link">
-            <Icon name="mail" />
-            {t.hero.ctaContact}
-          </a>
         </div>
       </div>
 
@@ -78,9 +75,6 @@ let n = 0;
         <Mascot alt={t.hero.mascotAlt} buttonLabel={t.hero.mascotButton} />
         <p class="hero__callout hero__callout--fig" aria-hidden="true">
           {t.hero.fig}
-        </p>
-        <p class="hero__callout hero__callout--scale" aria-hidden="true">
-          {t.hero.scale}
         </p>
         <p
           class="hero__bubble"
@@ -224,9 +218,9 @@ let n = 0;
   /* ── Texto ───────────────────────────────────────────────────── */
   .hero__inner {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* 6 + 6 columnas de la rejilla */
     align-items: center;
-    gap: var(--space-6);
+    gap: var(--space-6) var(--col-gap);
   }
   /* El contenido no captura el puntero salvo lo interactivo */
   .hero__inner,
@@ -289,10 +283,20 @@ let n = 0;
     }
   }
   .hero__tagline {
-    max-width: 34ch;
+    max-width: 26ch;
     font-size: var(--text-l);
+    font-weight: 300;
     line-height: var(--leading-snug);
+    letter-spacing: -0.01em;
     color: var(--ink-muted);
+  }
+  /* La palabra clave cambia de familia (mono) y es lo único naranja del texto: un solo foco */
+  .hero__accent {
+    font-family: var(--font-mono);
+    font-style: normal;
+    font-size: 0.92em;
+    letter-spacing: -0.02em;
+    color: var(--accent-2);
   }
   .hero__cta {
     display: flex;

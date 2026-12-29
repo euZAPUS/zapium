@@ -14,7 +14,7 @@ const s = useT(locale).story.about;
   <div class="track__stick">
     <header class="container track__head">
       <p class="tag">{s.eyebrow}</p>
-      <h2 id="about-title" class="track__title">
+      <h2 id="about-title" class="track__title" data-reveal-words>
         {s.title}
       </h2>
       <p class="track__intro">{s.intro}</p>
@@ -53,11 +53,11 @@ const s = useT(locale).story.about;
   .track__head {
     display: grid;
     gap: var(--space-3);
-    max-width: 48rem;
+    max-width: var(--span-7);
     margin-bottom: var(--space-6);
   }
   .track__title {
-    font-size: var(--text-2xl);
+    font-size: var(--text-xl);
     line-height: 0.98;
   }
   .track__intro {
@@ -83,7 +83,7 @@ const s = useT(locale).story.about;
     padding: var(--space-5);
   }
   .tcard h3 {
-    font-size: var(--text-xl);
+    font-size: var(--text-l);
   }
   .tcard__body {
     font-size: var(--text-m);

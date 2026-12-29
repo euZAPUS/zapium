@@ -28,6 +28,19 @@ Fase 0 completada. **Fase 1 (sistema de diseño, esqueleto y hero espectacular) 
   El cursor es una **retícula** (anillo fino con marcas + punto naranja, colocada síncronamente) y el clic lanza un **«ping»** (anillo que se
   expande, `scripts/ping.ts`). Iconos propios **geométricos** (`Icon.astro`: líneas rectas, `stroke-linecap: square`). `--pink/--mint/--sky/--sun`
   siguen existiendo muy apagados y casi sin uso. Se mantiene el tono honesto.
+- **Pasada de «conceptos» (2026-12-29, reel que mandó el autor: jerarquía, rejilla de 12, escala tipográfica, un acento, hero WebGL,
+  aparición escalonada, scroll, microinteracciones). Normas que salen de ahí:**
+  - **Jerarquía: una frase grande y un botón por pantalla.** El hero lleva solo «Ver proyectos» (el contacto vive en la cabecera, que ya
+    no va en botón relleno); la entradilla es UNA línea con la palabra clave en mono y ámbar (`{…}` en `hero.tagline`). Sin «ESC. 1:1».
+  - **Escala tipográfica de 6 tamaños** (`--text-xs/s/m/l/xl/hero` en `tokens.css`; `--text-2xl` ya no existe: títulos de sección = `xl`,
+    títulos de tarjeta y entradillas = `l`). Nada de `font-size` sueltos salvo `em` relativos y los de dentro de SVG.
+  - **Rejilla de 12 columnas** (`--cols`, `--col-gap`, `--col`, `--span-7`, utilidad `.grid-12`): cabeceras de sección a 7 columnas,
+    tarjetas a 6/4/3, filas de «Más proyectos» 1·3·2·5·1. **Tecla «G»** (`scripts/grid.ts`) dibuja la rejilla encima (easter egg).
+  - **Un solo color vivo** también en el gizmo (Y naranja, X/Z en tinta; fuera el rojo/verde/azul de Blender).
+  - **Aparición escalonada** (`scripts/reveal.ts`): `data-reveal-words` en los h2 (palabra a palabra) y `data-reveal-items` en las rejillas
+    de tarjetas. Solo esconde si el script corre (`html.can-reveal`); con reduced-motion no hace nada.
+  - **Microinteracciones**: la flecha de los botones avanza, el botón se hunde al pulsar, el naranja del principal entra «barriendo»
+    y las marcas de esquina de `.card` crecen al pasar el cursor (`@property --tick`). Sin rebotes.
 - **Dos temas: claro y oscuro** (oscuro por defecto), con selector. Colores con `light-dark()`;
   ningún componente lleva colores sueltos.
 - **Quiere impacto desde el primer segundo**: «que nada más abrir se cree algo abusivamente creativo, animado,

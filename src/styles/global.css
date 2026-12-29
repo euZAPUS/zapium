@@ -136,28 +136,48 @@ button {
   white-space: nowrap;
   transition:
     background var(--dur-fast) var(--ease-out),
+    background-size var(--dur-base) var(--ease-out),
     border-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out);
+    color var(--dur-fast) var(--ease-out),
+    scale var(--dur-fast) var(--ease-out);
 }
-.btn:hover {
+/* Microinteracciones: el botón «contesta». La flecha avanza al pasar el cursor y el botón se hunde un poco al pulsarlo */
+.btn .icon[data-icon='arrow'] {
+  transition: translate var(--dur-base) var(--ease-out);
+}
+.btn:hover .icon[data-icon='arrow'] {
+  translate: 0.3rem 0;
+}
+.btn:active {
+  scale: 0.97;
+}
+.btn:not(.btn--primary):hover {
   --btn-line: var(--ink);
   background: color-mix(in srgb, var(--ink) 8%, transparent);
 }
-.btn:active {
+.btn:not(.btn--primary):active {
   background: color-mix(in srgb, var(--ink) 14%, transparent);
 }
 .btn--primary {
   --btn-bg: var(--ink);
   --btn-fg: var(--bg);
   --btn-line: var(--ink);
+  /* El naranja entra «barriendo» de izquierda a derecha en vez de encenderse de golpe */
+  background:
+    linear-gradient(var(--accent), var(--accent)) 0 0 / 0% 100% no-repeat,
+    var(--btn-bg);
 }
 .btn--primary:hover {
   --btn-fg: var(--accent-ink);
   --btn-line: var(--accent);
-  background: var(--accent);
+  background-size:
+    100% 100%,
+    auto;
 }
 .btn--primary:active {
-  background: color-mix(in srgb, var(--accent) 82%, var(--ink));
+  background-size:
+    100% 100%,
+    auto;
 }
 .btn[aria-disabled='true'] {
   opacity: 0.5;
@@ -179,9 +199,18 @@ button {
   stroke-linejoin: miter;
 }
 
-/* Panel: relleno translúcido, línea fina y marcas de esquina (viewfinder), como los recuadros técnicos de la referencia */
+/* Panel: relleno translúcido, línea fina y marcas de esquina (viewfinder), como los recuadros técnicos de la referencia.
+   Al pasar el cursor las marcas crecen, como un visor que enfoca (--tick registrado para poder animarlo). */
+@property --tick {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0.6rem;
+}
 .card {
   --tick: 0.6rem;
+  transition:
+    --tick var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out);
   padding: var(--space-5);
   background:
     linear-gradient(var(--mark), var(--mark)) 0 0 / var(--tick) 1px no-repeat,
@@ -196,6 +225,10 @@ button {
   border: var(--border-w) solid var(--line-soft);
   border-radius: var(--radius-s);
 }
+.card:hover {
+  --tick: 1.15rem;
+  border-color: color-mix(in srgb, var(--ink) 26%, transparent);
+}
 /* Etiqueta mono en mayúsculas con un cuadradito de color (el naranja de la patata) */
 .tag {
   margin: 0;
@@ -208,7 +241,7 @@ button {
   border: var(--border-w) solid var(--line-soft);
   border-radius: var(--radius-s);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: var(--text-xs);
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -229,6 +262,84 @@ button {
   font-family: var(--font-mono);
   font-size: 0.85em;
   color: var(--ink-muted);
+}
+
+/* ── Rejilla de 12 columnas ───────────────────────────────────────
+   `.grid-12` reparte en --cols columnas con el mismo hueco en toda la web; los hijos usan `grid-column: span N`.
+   En móvil cada componente apila sus bloques. Tecla «G» (scripts/grid.ts): se dibujan las columnas encima. */
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--col-gap);
+}
+html.show-grid body::after {
+  --c: calc((100% - (var(--cols) - 1) * var(--col-gap)) / var(--cols));
+  content: '12 COL · G';
+  position: fixed;
+  z-index: calc(var(--z-header) + 2);
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: min(100% - 2 * var(--gutter), var(--container));
+  translate: -50% 0;
+  padding-top: calc(var(--header-h) + var(--space-2));
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  color: var(--accent-2);
+  background: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--accent) 9%, transparent) 0 var(--c),
+    transparent var(--c) calc(var(--c) + var(--col-gap))
+  );
+  box-shadow:
+    inset 1px 0 color-mix(in srgb, var(--accent) 40%, transparent),
+    inset -1px 0 color-mix(in srgb, var(--accent) 40%, transparent);
+}
+@media (max-width: 52rem) {
+  html.show-grid body::after {
+    --cols: 4;
+    --col-gap: var(--space-4);
+    content: '4 COL · G';
+  }
+}
+
+/* ── Aparición escalonada (scripts/reveal.ts) ────────────────────
+   Solo con la clase `can-reveal` (la pone el script; sin JS o con reduced-motion no se esconde nada). */
+html.can-reveal [data-reveal-words] .w {
+  display: inline-block;
+  opacity: 0;
+}
+html.can-reveal [data-reveal-words].is-in .w {
+  animation: word-in 0.9s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 70ms);
+}
+html.can-reveal [data-reveal-items] > * {
+  opacity: 0;
+}
+html.can-reveal [data-reveal-items].is-in > * {
+  animation: item-in 0.9s var(--ease-out) both;
+  animation-delay: calc(120ms + var(--i) * 90ms);
+}
+@keyframes word-in {
+  from {
+    opacity: 0;
+    translate: 0 0.45em;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes item-in {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 /* Cursor personalizado: retícula técnica (anillo fino con marcas + punto naranja).

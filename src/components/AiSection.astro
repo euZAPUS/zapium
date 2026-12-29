@@ -13,12 +13,12 @@ const s = useT(locale).story.ai;
 <section class="ai container" id="ai" aria-labelledby="ai-title">
   <header class="ai__head">
     <p class="tag">{s.eyebrow}</p>
-    <h2 id="ai-title" class="ai__title">
+    <h2 id="ai-title" class="ai__title" data-reveal-words>
       {s.title}
     </h2>
     <p class="ai__intro">{s.intro}</p>
   </header>
-  <div class="ai__grid">
+  <div class="ai__grid" data-reveal-items>
     {s.cols.map((c) => (
       <article class="card">
         <h3>{c.k}</h3>
@@ -39,10 +39,10 @@ const s = useT(locale).story.ai;
   .ai__head {
     display: grid;
     gap: var(--space-3);
-    max-width: 44rem;
+    max-width: var(--span-7);
   }
   .ai__title {
-    font-size: var(--text-2xl);
+    font-size: var(--text-xl);
     line-height: 0.98;
   }
   .ai__intro {
@@ -50,8 +50,8 @@ const s = useT(locale).story.ai;
   }
   .ai__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    gap: var(--space-5);
+    grid-template-columns: repeat(4, minmax(0, 1fr)); /* 3 + 3 + 3 + 3 columnas */
+    gap: var(--col-gap);
   }
   .ai__grid .card {
     display: grid;
@@ -59,14 +59,19 @@ const s = useT(locale).story.ai;
     align-content: start;
   }
   .ai__grid h3 {
-    font-size: var(--text-xl);
+    font-size: var(--text-l);
   }
   .ai :global(.ai__guide) {
     justify-self: end;
     width: min(15rem, 55vw);
     margin-top: var(--space-4);
   }
-  @media (max-width: 52rem) {
+  @media (max-width: 64rem) {
+    .ai__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 40rem) {
     .ai__grid {
       grid-template-columns: 1fr;
     }

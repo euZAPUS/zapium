@@ -17,7 +17,7 @@ const [user = '', domain = ''] = PERSON.email.split('@');
 <section class="contact container" id="contact" aria-labelledby="contact-title">
   <div class="contact__copy">
     <p class="tag">{s.eyebrow}</p>
-    <h2 id="contact-title" class="contact__title">
+    <h2 id="contact-title" class="contact__title" data-reveal-words>
       {s.title}
     </h2>
     <p class="contact__intro">{s.intro}</p>
@@ -85,9 +85,9 @@ const [user = '', domain = ''] = PERSON.email.split('@');
   .contact {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* 6 + 6 columnas */
     align-items: center;
-    gap: var(--space-7);
+    gap: var(--space-7) var(--col-gap);
     padding-block: var(--space-9) var(--space-8);
   }
   .contact__copy {
@@ -188,7 +188,7 @@ const [user = '', domain = ''] = PERSON.email.split('@');
     display: grid;
     gap: 0.15rem;
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: var(--text-xs);
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--ink-muted);
