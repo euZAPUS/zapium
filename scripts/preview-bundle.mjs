@@ -2,8 +2,9 @@
 /**
  * Convierte `dist/` en un paquete para publicar como Artifact de claude.ai (vista previa
  * privada y clicable). El Artifact:
- *   - envuelve la página principal en su propio esqueleto → se publica como FRAGMENTO
- *     (título + estilos + script inline + contenido del <body>, sin <html>/<head>/<body>);
+ *   - exige que la página principal sea un documento completo (<!DOCTYPE html>) con un
+ *     <meta name="claude:search"> tras el <title>; se publica una versión reducida del <head>
+ *     (título + estilos + script inline) y el <body> tal cual;
  *   - sirve los demás archivos junto a la página → todas las rutas deben ser RELATIVAS;
  *   - reserva los nombres que empiezan por «_» → _astro se publica como assets/.
  * Las demás páginas (en/, lab/, en/lab/) se publican completas, tal cual.
@@ -76,7 +77,7 @@ function localize(html, up, isMain) {
   return out;
 }
 
-// ── Página principal (es) como fragmento ──────────────────────────────
+// ── Página principal (es) ──────────────────────────────
 const es = await readFile('dist/index.html', 'utf8');
 const title = es.match(/<title>[\s\S]*?<\/title>/)?.[0] ?? '<title>zapium</title>';
 const desc = es.match(/<meta name="description"[^>]*>/)?.[0] ?? '';
@@ -88,7 +89,26 @@ const inline = [...es.matchAll(/<script(?![^>]*\bsrc=)[^>]*>[\s\S]*?<\/script>/g
   .filter((s) => s.includes('documentElement'))
   .join('\n');
 const body = es.match(/<body[^>]*>([\s\S]*)<\/body>/)?.[1] ?? '';
-let main = [title, desc, links, inline, body].join('\n');
+const viewport = es.match(/<meta name="viewport"[^>]*>/)?.[0] ?? '';
+const search =
+  '<meta name="claude:search" content="Vista previa del portfolio de Álvaro Sánchez (ZAP): web animada de estilo plano técnico, oscura, con una patata 3D, pantallas flotantes de proyectos con demos jugables, sección sobre mí, habilidades y contacto. Portfolio personal de un estudiante de sistemas y redes.">';
+let main = [
+  '<!DOCTYPE html>',
+  '<html lang="es">',
+  '<head>',
+  '<meta charset="utf-8">',
+  viewport,
+  title,
+  search,
+  desc,
+  links,
+  inline,
+  '</head>',
+  '<body>',
+  body,
+  '</body>',
+  '</html>',
+].join('\n');
 // El Artifact controla <html>: lang y data-intro se fijan desde el script inline
 main = main.replace(
   'const d = document.documentElement;',

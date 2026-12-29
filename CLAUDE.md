@@ -131,10 +131,11 @@ Fase 0 completada. **Fase 1 (sistema de diseño, esqueleto y hero espectacular) 
 - **REGLA DEL AUTOR (no negociable): tras CADA cambio visible, republicar el Artifact y poner el ENLACE en la PRIMERA línea del mensaje**
   (https://claude.ai/artifact/V5u75LSfXy4ksy5Qh5kBBb). El autor lo prueba desde el móvil entre otras tareas y pierde tiempo si tiene que pedirlo
   o buscarlo. Si se hacen varios cambios seguidos, republicar tras cada uno; no esperar al final de la sesión.
-- **Vista previa clicable para el autor** (Artifact de claude.ai, privado): `pnpm build && node scripts/preview-bundle.mjs` y publicar
-  `.preview/index.html` con `root: .preview` y la lista de archivos que imprime el script. El Artifact envuelve la página (se publica
-  como **fragmento**, sin `<html>/<head>/<body>`), exige rutas **relativas** y prohíbe nombres que empiecen por `_`
-  (`_astro` → `assets`). Hacerlo al terminar cada entrega y **republicar a la misma URL**.
+- **Vista previa clicable para el autor** (Artifact de claude.ai, privado): `pnpm build && node scripts/preview-bundle.mjs` y subir
+  `.preview/` con la herramienta de archivos del Artifact (`publish_files` al mismo slug, solo los archivos cambiados + `remove` de los
+  obsoletos; comparar con `list_files` por sha256). Desde 2026-12 la página principal es un **documento completo** (`<!DOCTYPE html>` +
+  `<meta name="claude:search">`, lo genera el script). Exige rutas **relativas** y prohíbe nombres que empiecen por `_` (`_astro` → `assets`).
+  Hacerlo al terminar cada entrega y **republicar a la misma URL**.
 - Plan por fases del «mundo»: A) carga + hero ✅ (ahora con patata 3D y secuencia de scroll) · B) mundo + escenas ✅ (primera versión) · C) pantallas 3D curvas de proyectos
   y más escenas · pulido de rendimiento/a11y/SEO (fase 6) · despliegue (fase 7).
 
